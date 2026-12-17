@@ -1,0 +1,3 @@
+[submodule "compound-desktop"]
+	path = compound-desktop
+	url = https://github.com/Xtr126/Compound-desktop.git

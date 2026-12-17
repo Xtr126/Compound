@@ -26,4 +26,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Compound"
 include(":app")
-include(":app:hidden-api")
+include(":compound-desktop")
+include(":compound-desktop:hidden-api")
