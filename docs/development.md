@@ -4,11 +4,14 @@
 
 Use an installed JDK supported by the checked-in Gradle and Android Gradle Plugin, the checked-in Gradle wrapper, Android SDK platform `platforms;android-37.0`, and build tools `36.0.0`. The build uses the JVM that launches Gradle and does not pin a daemon JDK. The project keeps minSdk 31 and targetSdk 35. Configure `ANDROID_HOME` or an untracked `local.properties`; never commit machine-specific SDK paths.
 
+Initialize the shared desktop submodule (`compound-desktop`) before building:
+
 ```sh
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
+git submodule update --init --recursive
+./gradlew :compound-desktop:testDebugUnitTest :compound-desktop:lintDebug :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
 ```
 
-Debug APKs are under `app/build/outputs/apk/debug/` and `app/build/outputs/apk/androidTest/debug/`. Unit-test reports are under `app/build/reports/tests/testDebugUnitTest/`; lint is `app/build/reports/lint-results-debug.html`. The pull request GitHub Actions workflow builds, tests, lints and uploads APK/reports; it does not run privileged device instrumentation. Pushing a `v*` tag runs the same checks and publishes the debug-signed APK as a GitHub Release asset.
+Debug APKs are under `app/build/outputs/apk/debug/` and `app/build/outputs/apk/androidTest/debug/`. Unit-test reports are under `app/build/reports/tests/testDebugUnitTest/` and `compound-desktop/build/reports/tests/testDebugUnitTest/`; lint is `app/build/reports/lint-results-debug.html`. The pull request GitHub Actions workflow builds, tests, lints and uploads APK/reports; it does not run privileged device instrumentation. Pushing a `v*` tag runs the same checks and publishes the debug-signed APK as a GitHub Release asset.
 
 Keep the wrapper checksum pinned. A successful incremental build is useful, but use a clean build when diagnosing stale generated AIDL/binding classes.
 

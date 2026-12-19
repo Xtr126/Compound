@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,7 +30,7 @@ jobs:
       # setup-gradle includes wrapper JAR validation.
       - uses: gradle/actions/setup-gradle@v4
       - name: Build, test, and lint
-        run: ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+        run: ./gradlew --no-daemon :compound-desktop:testDebugUnitTest :compound-desktop:lintDebug :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -43,5 +45,7 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+            compound-desktop/build/reports/
+            compound-desktop/build/test-results/
             build/reports/
           if-no-files-found: warn

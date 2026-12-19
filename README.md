@@ -17,6 +17,7 @@ For non-root devices, [install Shizuku](https://shizuku.rikka.app/download/), op
 - Minimize preserves the app session; select its taskbar entry to restore it.
 - Taskbar entries use each app's display name. In **Configure**, enable **Show taskbar icons only** to center icons in the taskbar; the active task has a bar beneath its icon. In icon-only mode, long-press an icon to close that task.
 - Maximize toggles between workspace size and the saved normal bounds.
+- Fullscreen hides the window titlebar, borders, and taskbar to fill the desktop area. Exit fullscreen with `F11`, by swiping down from the top edge, or by hovering with a mouse near the top edge to reveal the exit button.
 - Close removes the hosted task(s) and releases its virtual display. Closing an external task removes that task, without force-stopping its package.
 - The Home button minimizes all Compound windows. Back targets the focused hosted app; Recents refreshes the running-task list.
 - The start-menu power button asks WindowManager to open Android's system global-actions menu. It requires the privileged service; availability depends on the system image exposing and permitting that operation.
@@ -38,10 +39,16 @@ Live blur uses Android's compositor through a hidden framework helper. Device su
 
 ## Build and validation
 
+Compound shares its desktop UI, window management, and privileged virtual-display library via the `compound-desktop` git submodule (`Xtr126/Compound-desktop`). Initialize submodules after cloning or switching revisions:
+
+```sh
+git submodule update --init --recursive
+```
+
 Use an installed JDK supported by the checked-in Gradle and Android Gradle Plugin, plus an Android SDK with `platforms;android-37.0` and build tools 36.0.0. The build uses the JVM that launches Gradle and does not pin a daemon JDK. Set `sdk.dir` in your untracked `local.properties` or configure `ANDROID_HOME`.
 
 ```sh
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew :compound-desktop:testDebugUnitTest :compound-desktop:lintDebug :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
 The APK is written to `app/build/outputs/apk/debug/`. GitHub Actions runs these checks on pull requests, validates the Gradle wrapper, caches Gradle dependencies, and uploads the APK and diagnostic reports. Pushing a `v*` tag (for example, `v1.1`) runs the same checks and publishes a GitHub Release with the debug-signed APK and generated release notes. Update `versionName` and `versionCode` in `app/build.gradle.kts` before tagging a new app version. No signing secrets are needed for the debug build.
@@ -50,6 +57,6 @@ Privileged and compositor behavior needs device testing in addition to unit test
 
 For device setup, focused instrumentation runs, log capture, and common failure diagnosis, see the [development guide](docs/development.md).
 
-The Start menu and taskbar render Jetpack Compose content in `ComposeView` hosts inside the existing desktop Activity. They share Compound’s day and night colors. The background images behind them handle snapshot blur.
+The Start menu and taskbar render Jetpack Compose content in `ComposeView` hosts inside the existing desktop Activity (`CompoundDesktopActivity` in `compound-desktop`). They share Compound’s day and night colors. The background images behind them handle snapshot blur.
 
 Window controls show a restore icon while maximized. In task-name mode, taskbar entries show distinct minimized and maximized state icons. Dark-mode changes preserve hosted sessions.
