@@ -161,6 +161,8 @@ class DesktopIntegrationTest {
             iconsOnly = iconsOnly,
             activeKey = activeKey,
             serviceStatus = null,
+            startMenuIconRes = xtr.compound.R.drawable.ic_start_menu,
+            tintStartMenuIcon = false,
             onStart = {},
             onStartLongPress = {},
             onBack = {},
