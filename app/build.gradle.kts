@@ -11,7 +11,7 @@ android {
         applicationId = "xtr.compound"
         minSdk = 31
         targetSdk = 35
-        versionCode = 6
+        versionCode = 7
         versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -32,31 +32,19 @@ android {
     }
     buildFeatures {
         compose = true
-        viewBinding = true
-        aidl = true
         buildConfig = true
     }
 }
 
 dependencies {
-    // ViewRootImpl background blur is hidden in the app process. Keep exemptions scoped.
-    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
+    implementation(project(":compound-desktop"))
 
-    implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
-
     implementation(libs.libsu.core)
-    implementation(libs.libsu.service)
-
-    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
-    implementation(libs.material)
     implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.compose.material3)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -64,6 +52,4 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
-
-    compileOnly(project(":app:hidden-api"))
 }

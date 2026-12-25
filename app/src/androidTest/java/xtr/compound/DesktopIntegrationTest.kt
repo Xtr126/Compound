@@ -33,6 +33,7 @@ import org.junit.runner.RunWith
 import rikka.shizuku.Shizuku
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import xtr.compound.desktop.R
 import xtr.compound.server.RemoteServiceHelper
 
 /** Device tests exercise real preferences, surfaces and shell-privileged Binder calls. */
@@ -160,6 +161,8 @@ class DesktopIntegrationTest {
             iconsOnly = iconsOnly,
             activeKey = activeKey,
             serviceStatus = null,
+            startMenuIconRes = xtr.compound.R.drawable.ic_start_menu,
+            tintStartMenuIcon = false,
             onStart = {},
             onStartLongPress = {},
             onBack = {},
@@ -321,7 +324,7 @@ class DesktopIntegrationTest {
                 assertEquals(1f, activity.findViewById<View>(R.id.taskbar).alpha, 0f)
                 (activity.findViewById<View>(R.id.appsContainer).parent as View)
                     .setBackgroundColor(expectedSnapshotColor)
-                val taskbarHelperField = MainActivity::class.java.getDeclaredField("legacyTaskbarBlur")
+                val taskbarHelperField = CompoundDesktopActivity::class.java.getDeclaredField("legacyTaskbarBlur")
                     .apply { isAccessible = true }
                 (taskbarHelperField.get(activity) as LegacyBackgroundBlur).refresh()
             }
@@ -337,7 +340,7 @@ class DesktopIntegrationTest {
                 val snapshotBitmap = ((taskbarSnapshot as LayerDrawable).getDrawable(0) as BitmapDrawable).bitmap
                 assertEquals(expectedSnapshotColor,
                     snapshotBitmap.getPixel(background.width / 2, background.height / 2))
-                val taskbarHelperField = MainActivity::class.java.getDeclaredField("legacyTaskbarBlur")
+                val taskbarHelperField = CompoundDesktopActivity::class.java.getDeclaredField("legacyTaskbarBlur")
                     .apply { isAccessible = true }
                 val taskbarHelper = taskbarHelperField.get(activity) as LegacyBackgroundBlur
                 listOf(0, 50, 100).forEach { opacity ->
@@ -358,7 +361,7 @@ class DesktopIntegrationTest {
                 val snapshotBitmap = ((menuSnapshot as LayerDrawable).getDrawable(0) as BitmapDrawable).bitmap
                 assertEquals(expectedSnapshotColor,
                     snapshotBitmap.getPixel(menuBackground.width / 2, menuBackground.height / 2))
-                val menuHelperField = MainActivity::class.java.getDeclaredField("legacyMenuBlur")
+                val menuHelperField = CompoundDesktopActivity::class.java.getDeclaredField("legacyMenuBlur")
                     .apply { isAccessible = true }
                 val menuHelper = menuHelperField.get(activity) as LegacyBackgroundBlur
                 listOf(0, 50, 100).forEach { opacity ->
